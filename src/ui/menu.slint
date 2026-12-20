@@ -6,6 +6,8 @@ export component MainWindow inherits Window {
 
     property<int> selected-index: 0;
     callback selection-changed(int);
+    callback selection-confirmed();
+    callback back-requested();
     callback exit-requested();
 
     forward-focus: menu;
@@ -19,10 +21,8 @@ export component MainWindow inherits Window {
         KeyBinding {
             keys: @keys(UpArrow);
             activated => {
-                if (root.selected-index == 0) {
-                    root.selected-index = 1;
-                } else {
-                    root.selected-index = 0;
+                if (root.selected-index > 0) {
+                    root.selected-index -= 1;
                 }
                 root.selection-changed(root.selected-index);
             }
@@ -31,10 +31,8 @@ export component MainWindow inherits Window {
         KeyBinding {
             keys: @keys(DownArrow);
             activated => {
-                if (root.selected-index == 0) {
-                    root.selected-index = 1;
-                } else {
-                    root.selected-index = 0;
+                if (root.selected-index < 1) {
+                    root.selected-index += 1;
                 }
                 root.selection-changed(root.selected-index);
             }
@@ -43,9 +41,17 @@ export component MainWindow inherits Window {
         KeyBinding {
             keys: @keys(Return);
             activated => {
+                root.selection-confirmed();
                 if (root.selected-index == 1) {
                     root.exit-requested();
                 }
+            }
+        }
+
+        KeyBinding {
+            keys: @keys(Escape, Backspace);
+            activated => {
+                root.back-requested();
             }
         }
 
