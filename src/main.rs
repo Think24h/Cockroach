@@ -200,14 +200,23 @@ fn main() -> Result<(), Box<dyn Error>> {
     let tts_dieu_huong = tts_gui.clone();
     let hieu_ung_dieu_huong = hieu_ung_gui.clone();
     let mut lua_chon_truoc = 0;
+    let mut da_den_bien_danh_sach = false;
 
     main_window.on_selection_changed(move |lua_chon| {
+        let dang_o_bien = lua_chon == 0 || lua_chon == 1;
+
         let hieu_ung = if lua_chon == lua_chon_truoc {
+            AmThanhMenu::Bien
+        } else if dang_o_bien && da_den_bien_danh_sach {
             AmThanhMenu::Bien
         } else {
             AmThanhMenu::DiChuyen
         };
-        lua_chon_truoc = lua_chon;
+
+        if lua_chon != lua_chon_truoc {
+            da_den_bien_danh_sach = dang_o_bien;
+            lua_chon_truoc = lua_chon;
+        }
 
         if let Err(loi) = hieu_ung_dieu_huong.send(hieu_ung) {
             eprintln!("Không thể gửi hiệu ứng âm thanh menu: {loi}");

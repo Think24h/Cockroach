@@ -21,9 +21,7 @@ export component MainWindow inherits Window {
         KeyBinding {
             keys: @keys(UpArrow);
             activated => {
-                if (root.selected-index > 0) {
-                    root.selected-index -= 1;
-                }
+                root.selected-index = root.selected-index == 0 ? 1 : 0;
                 root.selection-changed(root.selected-index);
             }
         }
@@ -31,9 +29,7 @@ export component MainWindow inherits Window {
         KeyBinding {
             keys: @keys(DownArrow);
             activated => {
-                if (root.selected-index < 1) {
-                    root.selected-index += 1;
-                }
+                root.selected-index = root.selected-index == 1 ? 0 : 1;
                 root.selection-changed(root.selected-index);
             }
         }
@@ -49,7 +45,14 @@ export component MainWindow inherits Window {
         }
 
         KeyBinding {
-            keys: @keys(Escape, Backspace);
+            keys: @keys(Escape);
+            activated => {
+                root.back-requested();
+            }
+        }
+
+        KeyBinding {
+            keys: @keys(Backspace);
             activated => {
                 root.back-requested();
             }
